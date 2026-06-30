@@ -1,75 +1,81 @@
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import './Navbar.css'
 import { assets } from '../../assets/assets'
 import { Link } from 'react-router-dom'
+import { StoreContext } from '../../context/StoreContext'
 
 const Navbar = () => {
 
-    const [menu,setMenu] = useState("home")
+    const [menu, setMenu] = useState("home")
 
-  return (
-    <div className='navbar'>
+    const { getTotalCartAmount } = useContext(StoreContext)
 
-      <Link to='/'>
-        <img src={assets.logo} alt="" className="logo" />
-      </Link>
+    return (
 
-      <ul className="navbar-menu">
+        <div className='navbar'>
 
-        <Link
-          to='/'
-          onClick={()=>setMenu("home")}
-          className={menu==="home"?"active":""}
-        >
-          home
-        </Link>
+            <Link to='/'>
+                <img src={assets.logo} alt="" className="logo" />
+            </Link>
 
-        <a
-          href='#explore-menu'
-          onClick={()=>setMenu("menu")}
-          className={menu==="menu"?"active":""}
-        >
-          menu
-        </a>
+            <ul className="navbar-menu">
 
-        <a
-          href='#app-download'
-          onClick={()=>setMenu("mobile-app")}
-          className={menu==="mobile-app"?"active":""}
-        >
-          mobile-app
-        </a>
+                <Link
+                    to='/'
+                    onClick={() => setMenu("home")}
+                    className={menu === "home" ? "active" : ""}
+                >
+                    home
+                </Link>
 
-        <a
-          href='#footer'
-          onClick={()=>setMenu("contact-us")}
-          className={menu==="contact-us"?"active":""}
-        >
-          contact us
-        </a>
+                <a
+                    href='#explore-menu'
+                    onClick={() => setMenu("menu")}
+                    className={menu === "menu" ? "active" : ""}
+                >
+                    menu
+                </a>
 
-      </ul>
+                <a
+                    href='#app-download'
+                    onClick={() => setMenu("mobile-app")}
+                    className={menu === "mobile-app" ? "active" : ""}
+                >
+                    mobile-app
+                </a>
 
-      <div className='navbar-right'>
+                <a
+                    href='#footer'
+                    onClick={() => setMenu("contact-us")}
+                    className={menu === "contact-us" ? "active" : ""}
+                >
+                    contact us
+                </a>
 
-        <img src={assets.search_icon} alt="" />
+            </ul>
 
-        <div className="navbar-search-icon">
+            <div className='navbar-right'>
 
-          <Link to='/cart'>
-            <img src={assets.basket_icon} alt="" />
-          </Link>
+                <img src={assets.search_icon} alt="" />
 
-          <div className="dot"></div>
+                <div className="navbar-search-icon">
+
+                    <Link to='/cart'>
+                        <img src={assets.basket_icon} alt="" />
+                    </Link>
+
+                    <div className={getTotalCartAmount() > 0 ? "dot" : ""}></div>
+
+                </div>
+
+                <button>sign in</button>
+
+            </div>
 
         </div>
 
-        <button>sign in</button>
+    )
 
-      </div>
-
-    </div>
-  )
 }
 
 export default Navbar
