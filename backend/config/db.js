@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
 const connectDB = async () => {
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log("DB Connected");
-}
-
+  if (!process.env.MONGODB_URI) throw new Error("MONGODB_URI is not set. Configure backend/.env.");
+  await mongoose.connect(process.env.MONGODB_URI);
+  console.log("MongoDB connected.");
+};
 export default connectDB;

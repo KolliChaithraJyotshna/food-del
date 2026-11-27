@@ -1,80 +1,38 @@
 import foodModel from "../models/foodModel.js";
 
-// Add food item
 const addFood = async (req, res) => {
-    try {
-
-        const food = new foodModel({
-            name: req.body.name,
-            description: req.body.description,
-            price: req.body.price,
-            category: req.body.category,
-            image: req.file.filename
-        });
-
-        await food.save();
-
-        res.json({
-            success: true,
-            message: "Food Added"
-        });
-
-    } catch (error) {
-
-        console.log(error);
-
-        res.json({
-            success: false,
-            message: "Error"
-        });
-
+  try {
+    const { name, description, price, category } = req.body;
+    const numericPrice = Number(price);
+    if (!req.file || !name?.trim() || !description?.trim() || !category?.trim() || !Number.isFinite(numericPrice) || numericPrice <= 0) {
+      return res.status(400).json({ success: false, message: "Provide a food image, name, description, category, and positive price." });
     }
+    const food = await foodModel.create({ name: name.trim(), description: description.trim(), price: numericPrice, category: category.trim(), image: req.file.filename });
+    res.status(201).json({ success: true, message: "Food added.", data: food });
+  } catch (error) {
+    console.error("Unable to add food:", error);
+    res.status(500).json({ success: false, message: "Unable to add food." });
+  }
 };
 
-// List food
-const listFood = async (req, res) => {
-    try {
-
-        const foods = await foodModel.find({});
-
-        res.json({
-            success: true,
-            data: foods
-        });
-
-    } catch (error) {
-
-        console.log(error);
-
-        res.json({
-            success: false,
-            message: "Error"
-        });
-
-    }
+const listFood = async (_req, res) => {
+  try {
+    const foods = await foodModel.find({}).sort({ name: 1 });
+    res.json({ success: true, data: foods });
+  } catch (error) {
+    console.error("Unable to list food:", error);
+    res.status(500).json({ success: false, message: "Unable to load food." });
+  }
 };
 
-// Remove food
 const removeFood = async (req, res) => {
-    try {
-
-        await foodModel.findByIdAndDelete(req.body.id);
-
-        res.json({
-            success: true,
-            message: "Food Removed"
-        });
-
-    } catch (error) {
-
-        console.log(error);
-
-        res.json({
-            success: false,
-            message: "Error"
-        });
-
-    }
+  try {
+    const food = await foodModel.findByIdAndDelete(req.body.id);
+    if (!food) return res.status(404).json({ success: false, message: "Food item not found." });
+    res.json({ success: true, message: "Food removed." });
+  } catch (error) {
+    console.error("Unable to remove food:", error);
+    res.status(400).json({ success: false, message: "Unable to remove food." });
+  }
 };
-
 export { addFood, listFood, removeFood };
