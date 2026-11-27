@@ -1,202 +1,73 @@
-# 🍔 Food Delivery Web Application
+# Food Delivery — MERN application
 
-> 🚧 **Project Status:** Under Development
+A complete food-ordering application based on the GreatStack React + Node/Express + MongoDB tutorial. It contains a customer storefront (`frontend`), REST API (`backend`), and menu/order administration UI (`admin`).
 
-A modern full-stack Food Delivery Web Application built using the MERN Stack. This project aims to provide customers with a seamless food ordering experience while enabling administrators to efficiently manage restaurants, menus, orders, and users.
+## Features
 
----
+- Browse and filter the menu, manage a cart, and register/sign in.
+- Authenticated cart persistence and checkout with server-calculated prices.
+- Stripe Checkout integration, payment verification against Stripe, and order history data.
+- Admin menu management and order-status management.
+- Uploads served from the backend, API health endpoint, configurable origins and environment-based settings.
 
-## 📖 Overview
+## Requirements
 
-This application allows users to browse restaurants, explore menus, place orders, and securely complete payments. An integrated admin panel enables efficient management of restaurants, food items, users, and customer orders.
+Node.js 20.19+ (or 22.12+), npm, MongoDB, and a Stripe account/test secret key for checkout.
 
-The project is currently under active development, with new features being added regularly.
+## Setup
 
----
-
-## 🚀 Features
-
-### 👤 User Module
-- User Registration
-- Secure Login & Authentication
-- Browse Restaurants
-- Browse Food Menu
-- Search Food
-- Add to Cart
-- Update Cart Quantity
-- Place Orders
-- Order History
-- User Profile
-
-### 🛒 Cart
-- Add Items
-- Remove Items
-- Quantity Management
-- Total Price Calculation
-
-### 💳 Payments
-- Secure Payment Gateway Integration
-- Order Confirmation
-
-### 📦 Order Management
-- Track Orders
-- Order Status Updates
-
-### 👨‍💼 Admin Panel
-- Admin Login
-- Dashboard
-- Add Restaurants
-- Add Food Items
-- Update Menu
-- Manage Orders
-- Manage Users
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- React.js
-- Vite
-- HTML5
-- CSS3
-- JavaScript
-
-### Backend
-- Node.js
-- Express.js
-
-### Database
-- MongoDB
-
-### Tools
-- Git
-- GitHub
-- VS Code
-- Postman
-
----
-
-## 📂 Project Structure
-
-```
-food-del/
-│
-├── frontend/
-├── backend/
-├── admin/
-├── .gitignore
-└── README.md
-```
-
----
-
-## ⚙️ Installation
-
-### Clone Repository
+Install dependencies in each app directory:
 
 ```bash
-git clone https://github.com/KolliChaithraJyotshna/food-del.git
+cd backend && npm install
+cd ../frontend && npm install
+cd ../admin && npm install
 ```
 
-### Navigate
+Create `backend/.env` (never commit secrets):
+
+```dotenv
+PORT=4000
+MONGODB_URI=mongodb://127.0.0.1:27017/food-delivery
+JWT_SECRET=replace-with-a-long-random-secret
+STRIPE_SECRET_KEY=sk_test_your_key
+CURRENCY=usd
+DELIVERY_CHARGE=2
+FRONTEND_URL=http://localhost:5173
+CLIENT_ORIGINS=http://localhost:5173,http://localhost:5174
+```
+
+For both Vite apps, optionally configure `.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:4000
+```
+
+Start MongoDB, then run each application in its own terminal:
 
 ```bash
-cd food-del
+cd backend && npm run server
+cd frontend && npm run dev
+cd admin && npm run dev
 ```
 
-### Install Dependencies
+The storefront defaults to port 5173 and the admin app to Vite's next available port (typically 5174). Add the actual frontend URL to `FRONTEND_URL` and `CLIENT_ORIGINS` if it differs. Use Stripe test card `4242 4242 4242 4242` with a future expiry and any CVC when testing checkout.
 
-Frontend
+## API overview
 
-```bash
-cd frontend
-npm install
+- `GET /api/health`
+- `GET /api/food/list`, `POST /api/food/add`, `POST /api/food/remove`
+- `POST /api/user/register`, `POST /api/user/login`
+- `POST /api/cart/add`, `/remove`, `/get` (JWT required)
+- `POST /api/order/place`, `/verify`, `/userorders` (JWT required)
+- `GET /api/order/list`, `POST /api/order/status` (admin interface)
+
+Payment confirmation is verified using the Stripe Checkout Session on the server. The amount received from the browser is not used to calculate the charge; each item and price is reloaded from MongoDB.
+
+## Project layout
+
+```text
+admin/     React/Vite menu and order administration
+backend/   Express API, MongoDB models, authentication, Stripe, uploads
+frontend/  React/Vite customer storefront
 ```
-
-Backend
-
-```bash
-cd backend
-npm install
-```
-
-Admin
-
-```bash
-cd admin
-npm install
-```
-
----
-
-## ▶️ Run Project
-
-Frontend
-
-```bash
-npm run dev
-```
-
-Backend
-
-```bash
-npm run server
-```
-
-Admin
-
-```bash
-npm run dev
-```
-
----
-
-## 🎯 Future Enhancements
-
-- Email Verification
-- Password Reset
-- Google Authentication
-- Live Order Tracking
-- Push Notifications
-- Restaurant Ratings
-- Reviews
-- Coupons & Offers
-- Dark Mode
-- AI Food Recommendations
-
----
-
-## 📈 Current Status
-
-✅ Project Setup
-
-✅ Frontend Development
-
-✅ Backend Development
-
-🚧 Authentication
-
-🚧 Payment Integration
-
-🚧 Order Tracking
-
-🚧 Deployment
-
----
-
-## 👩‍💻 Author
-
-**Chaithra Kolli**
-
-GitHub:
-https://github.com/KolliChaithraJyotshna
-
-LinkedIn:
-(Add your LinkedIn URL)
-
----
-
-## ⭐ Support
-
-If you found this project helpful, consider giving it a ⭐ on GitHub.
